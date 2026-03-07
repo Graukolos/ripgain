@@ -1,0 +1,24 @@
+[package]
+name = "ripgain"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "ripgain"
+required-features = ["bin"]
+
+[dependencies]
+anyhow = "1.0.102"
+clap = { version = "4.5.60", features = ["derive"], optional = true }
+claxon = "0.4.3"
+ebur128 = { version = "0.1.10", features = ["precision-true-peak"] }
+itertools = { version = "0.14.0", optional = true }
+metaflac = "0.2.8"
+rayon = "1.11.0"
+
+[features]
+bin = ["clap", "itertools"]
+
+[profile.release]
+lto = true
+codegen-units = 1
